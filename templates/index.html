@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Data Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Markdown Renderer -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🛠 Tools</h2>
+    <ul id="tool-list">
+      <li data-tool="Chat" class="active">💬 Chat</li>
+      <li data-tool="Analysis">📊 Analysis</li>
+      <li data-tool="EDA">🔍 EDA</li>
+      <li data-tool="SQL">💾 SQL</li>
+      <li data-tool="Visualization">📈 Visualization</li>
+      <li data-tool="Insights">💡 Insights</li>
+    </ul>
+    <button id="clear-chat">🗑 Clear Chat</button>
+  </aside>
+
+  <!-- Main Chat Area -->
+  <main class="chat-wrapper">
+    <header class="chat-header">
+      <h1 id="tool-title">{{ tool }} Assistant</h1>
+      <p>Upload data + chat with AI for insights 🚀</p>
+      {% if file_name %}
+        <p class="file-info">📎 File uploaded: {{ file_name }}</p>
+      {% endif %}
+    </header>
+
+    <div class="chat-container" id="chat-container">
+      {% for role, msg in chat_history %}
+        <div class="chat-message {{ role }}">
+          <span class="avatar">{{ '👤' if role == 'user' else '🤖' if role == 'assistant' else '📎' }}</span>
+          <div class="bubble">{{ msg|safe }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Suggestions -->
+    <div id="suggestions" class="suggestions"></div>
+
+
+    <div class="input-panel">
+  <!-- 📎 Pin triggers hidden file input -->
+  <label for="file-upload" class="file-upload-btn" style="cursor:pointer;">📎</label>
+  <input type="file" id="file-upload" accept=".csv,.xlsx,.xls" style="display:none;">
+  
+  <span id="file-chip" class="file-chip" style="display:none;"></span>
+  <input type="text" id="user-input" placeholder="💬 Type your message...">
+  <button id="send-btn">➤</button>
+</div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
